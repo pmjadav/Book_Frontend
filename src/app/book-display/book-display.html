@@ -1,0 +1,100 @@
+<div class="container mt-4">
+
+  <div class="row">
+
+    <!-- Book Table -->
+    <div class="col-lg-8">
+      <h2>Books</h2>
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genres</th>
+            <th>Year</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (book of books; track book._id) {
+            <tr>
+              <td>{{ book.title }}</td>
+              <td>{{ book.author }}</td>
+              <td>
+                @for (genre of book.genres; track genre) {
+                  <span class="badge bg-info me-1">{{ genre }}</span>
+                }
+              </td>
+              <td>{{ book.year }}</td>
+              <td>{{ book.price | currency : 'INR' }}</td>
+              <td>{{ book.stock }}</td>
+              <td>
+                <button (click)="editBook(book)" class="btn btn-primary btn-sm me-2">Edit</button>
+                <button (click)="deleteBook(book._id!)" class="btn btn-danger btn-sm">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Book Form -->
+    <div class="col-lg-4">
+      <h2>{{ currentBook._id ? 'Edit Book' : 'Add New Book' }}</h2>
+      <form (ngSubmit)="saveBook()" class="row g-3 mt-3">
+
+        <div class="col-12">
+          <label for="title" class="form-label">Title</label>
+          <input id="title" [(ngModel)]="currentBook.title" name="title" class="form-control" required>
+        </div>
+
+        <div class="col-12">
+          <label for="author" class="form-label">Author</label>
+          <input id="author" [(ngModel)]="currentBook.author" name="author" class="form-control" required>
+        </div>
+
+        <div class="col-12">
+          <label for="genres" class="form-label">Genres (comma separated)</label>
+          <input id="genres" 
+                 [value]="currentBook.genres.join(',')" 
+                 (change)="updateGenres($event)" 
+                 class="form-control" 
+                 name="genres">
+        </div>
+
+        <div class="col-6">
+          <label for="year" class="form-label">Year</label>
+          <input id="year" [(ngModel)]="currentBook.year" name="year" type="number" class="form-control">
+        </div>
+
+        <div class="col-6">
+          <label for="price" class="form-label">Price</label>
+          <input id="price" [(ngModel)]="currentBook.price" name="price" type="number" class="form-control">
+        </div>
+
+        <div class="col-6">
+          <label for="stock" class="form-label">Stock</label>
+          <input id="stock" [(ngModel)]="currentBook.stock" name="stock" type="number" class="form-control">
+        </div>
+
+        <div class="col-6">
+          <label for="ratings" class="form-label">Ratings (comma separated)</label>
+          <input id="ratings" 
+                 [value]="currentBook.ratings.join(',')" 
+                 (change)="updateRatings($event)" 
+                 class="form-control" 
+                 name="ratings">
+        </div>
+
+        <div class="col-12 mt-3">
+          <button type="submit" class="btn btn-success me-2">{{ currentBook._id ? 'Update' : 'Add' }} Book</button>
+          <button type="button" (click)="resetForm()" class="btn btn-secondary">Cancel</button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

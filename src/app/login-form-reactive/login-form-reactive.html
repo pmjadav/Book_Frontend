@@ -1,0 +1,60 @@
+<!-- <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label for="email">Email:</label>
+    <input type="email" formControlName="email" id="email" name="email" /><br><br>
+    <label for="password">Password:</label>
+    <input type="password" formControlName="password" id="password" name="password" /><br><br>
+    <button type="submit" [disabled]="loginForm.invalid">
+        Login
+    </button>
+</form> -->
+
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label>Email:</label>
+    <input type="email" formControlName="email" placeholder="Email" />
+    @if (email?.invalid && email?.touched) {
+    <div class="error">Invalid Email</div>
+    }
+    <br><br>
+    <label>Password:</label>
+    <input type="password" formControlName="password" placeholder="Password" />
+    @if (password?.invalid && password?.touched) {
+    <div class="error">Password is required</div>
+    }
+    <br><br>
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+</form>
+
+
+<!-- <div class="container min-vh-100 d-flex justify-content-center align-items-center">
+  <div class="card shadow p-4" style="max-width: 400px; width: 100%;">
+    <h3 class="mb-3 text-center">Login</h3>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" formControlName="email" class="form-control"
+          [ngClass]="{'is-invalid': email?.invalid && email?.touched}">
+        @if (email?.invalid && email?.touched) {
+          <div class="invalid-feedback">
+            Please enter a valid email.
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" formControlName="password" class="form-control"
+          [ngClass]="{'is-invalid': password?.invalid && password?.touched}">
+        @if (password?.invalid && password?.touched) {
+          <div class="invalid-feedback">
+            Password is required.
+          </div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid">
+        Login
+      </button>
+    </form>
+  </div>
+</div> -->
